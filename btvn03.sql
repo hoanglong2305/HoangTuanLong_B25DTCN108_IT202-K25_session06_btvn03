@@ -1,0 +1,31 @@
+CREATE DATABASE room_manager;
+USE room_manager;
+
+CREATE TABLE Bookings (
+	booking_id INT PRIMARY KEY,
+    user_id INT,
+    status VARCHAR(100)
+);
+
+INSERT INTO Bookings (booking_id, user_id, status) VALUES
+(1, 101, 'COMPLETED'), (2, 101, 'CANCELLED'), (3, 101, 'CANCELLED'),
+(4, 101, 'CANCELLED'), (5, 101, 'CANCELLED'), (6, 101, 'CANCELLED'),
+(7, 101, 'CANCELLED'), (8, 101, 'COMPLETED'), (9, 101, 'COMPLETED'),
+(10, 101, 'COMPLETED'), (11, 101, 'COMPLETED'),
+(12, 102, 'CANCELLED'), (13, 102, 'COMPLETED'), (14, 102, 'CANCELLED'),
+(15, 102, 'COMPLETED'), (16, 102, 'CANCELLED'), (17, 102, 'COMPLETED'),
+(18, 102, 'CANCELLED'), (19, 102, 'COMPLETED'), (20, 102, 'CANCELLED'),
+(21, 102, 'CANCELLED'), (22, 102, 'CANCELLED'), (23, 102, 'CANCELLED'),
+(24, 103, 'CANCELLED'), (25, 103, 'CANCELLED'), (26, 103, 'CANCELLED'), (27, 103, 'CANCELLED');
+
+
+SELECT * FROM Bookings;
+
+SELECT user_id, COUNT(*),SUM(
+CASE
+	WHEN status = 'CANCELLED' THEN 1
+	ELSE 0
+END) AS check_cancelled
+FROM Bookings
+GROUP BY user_id
+HAVING COUNT(*) >=10 AND check_cancelled > 5;
